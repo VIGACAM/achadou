@@ -9,7 +9,7 @@ export type DestinationStatus = "available" | "coming_soon";
 /** "external" opens another site; "internal" navigates inside Achadou. */
 export type DestinationTarget = "external" | "internal";
 
-/** One universe on the Explore ring. This is the record the admin phase will edit. */
+/** One universe on the Explore ring, as the components draw it. */
 export interface Destination {
   id: string;
   name: string;
@@ -101,20 +101,55 @@ const SEED: Destination[] = [
     status: "coming_soon",
   },
   {
-    id: "achadou-search",
-    name: "Achadou Search",
+    id: "achadou",
+    name: "Achadou",
     description: "Encontre os melhores produtos em um só lugar.",
     imageUrl: achadouArt.url,
-    ctaLabel: "Buscar na Achadou",
-    url: null,
+    ctaLabel: "Abrir a vitrine",
+    url: "/explorar",
     target: "internal",
     glow: ELECTRIC,
     colors: CARBON_MESH,
     order: 5,
     active: true,
-    status: "coming_soon",
+    status: "available",
   },
 ];
+
+/** A stored destination, as the admin panel saves it. */
+export interface DestinationRecord {
+  slug: string;
+  name: string;
+  category: string | null;
+  description: string;
+  image_url: string | null;
+  glow: string;
+  cta_label: string;
+  url: string | null;
+  target: string;
+  sort_order: number;
+  status: string;
+  active: boolean;
+}
+
+/** Turns a stored record into the destination the ring draws. Unknown values fall back to the locked, external state. */
+export function toDestination(record: DestinationRecord): Destination {
+  return {
+    id: record.slug,
+    name: record.name,
+    ...(record.category ? { category: record.category } : {}),
+    description: record.description,
+    ...(record.image_url ? { imageUrl: record.image_url } : {}),
+    ctaLabel: record.cta_label,
+    url: record.url,
+    target: record.target === "internal" ? "internal" : "external",
+    glow: record.glow,
+    colors: CARBON_MESH,
+    order: record.sort_order,
+    active: record.active,
+    status: record.status === "available" ? "available" : "coming_soon",
+  };
+}
 
 /** The destinations to show, in display order. The single source every Explore component reads from. */
 export function getDestinations(source: Destination[] = SEED): Destination[] {

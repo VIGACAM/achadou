@@ -53,14 +53,14 @@ describe("destination list", () => {
     expect(list.map((item) => item.id)).toEqual(["a", "c"]);
   });
 
-  it("opens with Shopee and Hotmart available and the others locked", () => {
+  it("opens with Shopee, Hotmart and the Achadou showcase available and the others locked", () => {
     const status = Object.fromEntries(getDestinations().map((item) => [item.id, item.status]));
     expect(status).toEqual({
       shopee: "available",
       hotmart: "available",
       "mercado-livre": "coming_soon",
       "tiktok-shop": "coming_soon",
-      "achadou-search": "coming_soon",
+      achadou: "available",
     });
   });
 });

@@ -1,4 +1,4 @@
-import { ClientOnly, useRouter } from "@tanstack/react-router";
+import { ClientOnly, Link, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Pause, Play, Search } from "lucide-react";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import logoAsset from "@/assets/achadou-logo.webp.asset.json";
@@ -33,14 +33,14 @@ function toCard(destination: Destination): WarpCard {
 }
 
 /** Achadou Explore: the visitor turns the ring of universes and opens the one in front. */
-export function ExploreSection() {
+export function ExploreSection({ source }: { source?: Destination[] }) {
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const router = useRouter();
   useReveal(rootRef);
 
-  const destinations = useMemo(() => getDestinations(), []);
+  const destinations = useMemo(() => getDestinations(source), [source]);
   const cards = useMemo(() => destinations.map(toCard), [destinations]);
   const count = destinations.length;
 
@@ -48,7 +48,6 @@ export function ExploreSection() {
   const [near, setNear] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [nudge, setNudge] = useState(0);
-  const [searchNotice, setSearchNotice] = useState(false);
 
   const active = destinations[count ? ((index % count) + count) % count : 0];
   const link = active ? resolveDestinationLink(active) : null;
@@ -78,12 +77,6 @@ export function ExploreSection() {
   useEffect(() => {
     setPlaying(count > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, [count]);
-
-  useEffect(() => {
-    if (!searchNotice) return;
-    const id = window.setTimeout(() => setSearchNotice(false), 2800);
-    return () => window.clearTimeout(id);
-  }, [searchNotice]);
 
   const stop = useCallback(() => setPlaying(false), []);
   const go = useCallback(
@@ -281,12 +274,10 @@ export function ExploreSection() {
       )}
 
       <div className="mx-auto mt-16 w-full max-w-md px-5 lg:mt-20">
-        <button type="button" className="explore__search" onClick={() => setSearchNotice(true)}>
+        <Link to="/explorar" className="explore__search">
           <Search className="size-[1.125rem] shrink-0" strokeWidth={2.25} aria-hidden />
-          <span aria-live="polite">
-            {searchNotice ? "Achadou Search chega em breve" : "Buscar em todos os universos"}
-          </span>
-        </button>
+          Buscar em todos os universos
+        </Link>
       </div>
 
       <footer className="mx-auto mt-24 flex w-full max-w-3xl flex-col items-center gap-6 px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-center lg:px-10">

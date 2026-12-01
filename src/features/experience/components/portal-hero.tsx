@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { useRef } from "react";
 import { ArrowDown, ArrowUpRight, Search } from "lucide-react";
 import bgAsset from "@/assets/portal-bg.webp.asset.json";
 import ringAsset from "@/assets/portal-ring.webp.asset.json";
@@ -8,8 +9,6 @@ import { useSmoothScroll } from "@/components/smooth-scroll";
 import { useParallaxLayers } from "../hooks/use-parallax-layers";
 import { usePointerDepth } from "../hooks/use-pointer-depth";
 
-const SEARCH_NOTICE_MS = 2800;
-
 /**
  * Portal das Descobertas. Four independent depth layers (environment, portal,
  * typography, products) driven by the Osmo parallax timeline.
@@ -17,16 +16,9 @@ const SEARCH_NOTICE_MS = 2800;
 export function PortalHero() {
   const rootRef = useRef<HTMLElement>(null);
   const { scrollToId } = useSmoothScroll();
-  const [searchNotice, setSearchNotice] = useState(false);
 
   useParallaxLayers(rootRef);
   usePointerDepth(rootRef);
-
-  useEffect(() => {
-    if (!searchNotice) return;
-    const timer = window.setTimeout(() => setSearchNotice(false), SEARCH_NOTICE_MS);
-    return () => window.clearTimeout(timer);
-  }, [searchNotice]);
 
   return (
     <section ref={rootRef} className="hero" aria-labelledby="hero-title">
@@ -84,19 +76,13 @@ export function PortalHero() {
             </div>
 
             <div className="hero__actions">
-              <button
-                type="button"
-                className="hero__search"
-                onClick={() => setSearchNotice(true)}
-              >
+              <Link to="/explorar" className="hero__search">
                 <Search className="size-[1.125rem] shrink-0 text-accent" strokeWidth={2.25} aria-hidden />
-                <span className="hero__search-label" aria-live="polite">
-                  {searchNotice ? "Achadou Search chega em breve" : "O que você quer encontrar?"}
-                </span>
+                <span className="hero__search-label">O que você quer encontrar?</span>
                 <span className="hero__search-go" aria-hidden>
                   <ArrowUpRight className="size-4" strokeWidth={2.25} />
                 </span>
-              </button>
+              </Link>
               <button
                 type="button"
                 className="hero__explore"

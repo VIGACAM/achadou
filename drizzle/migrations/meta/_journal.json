@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796088301312,
+      "tag": "0000_achadou_catalog_admin_search",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796088357517,
+      "tag": "0001_product_image_paths",
+      "breakpoints": true
+    }
+  ]
+}
