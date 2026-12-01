@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SmoothScrollProvider } from "@/components/smooth-scroll";
 import { PortalHero } from "@/features/experience/components/portal-hero";
 import { SiteHeader } from "@/features/experience/components/site-header";
-import { ExploreTeaser } from "@/features/explore/components/explore-teaser";
+import { ExploreSection } from "@/features/explore/components/explore-section";
 
 const TITLE = "Achadou — O próximo grande achado está aqui";
 const DESCRIPTION =
@@ -29,7 +29,7 @@ function ExperiencePage() {
       <SiteHeader />
       <main>
         <PortalHero />
-        <ExploreTeaser />
+        <ExploreSection />
       </main>
     </SmoothScrollProvider>
   );
