@@ -1,23 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SmoothScrollProvider } from "@/components/smooth-scroll";
+import { PortalHero } from "@/features/experience/components/portal-hero";
+import { SiteHeader } from "@/features/experience/components/site-header";
+import { ExploreTeaser } from "@/features/explore/components/explore-teaser";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Achadou — O próximo grande achado está aqui";
+const DESCRIPTION =
+  "Um universo de possibilidades: produtos, conhecimento e descobertas reunidos em um só portal.";
+
+// No og:image here: hosting injects the project's social preview at serve time.
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ExperiencePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function ExperiencePage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SmoothScrollProvider>
+      <SiteHeader />
+      <main>
+        <PortalHero />
+        <ExploreTeaser />
+      </main>
+    </SmoothScrollProvider>
   );
 }

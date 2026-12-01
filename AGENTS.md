@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Each product phase lives in its own folder under `src/features/<phase>/` (experience, explore, later admin, search, discovery, analytics) and exposes components the route composes. Why: phases ship independently and must not depend on each other.
+- Feature CSS that needs geometry or keyframes lives beside the feature and is `@import`ed from `src/styles.css`; colors always come from the tokens there. Why: component-level CSS imports flash unstyled under SSR.
+- `SmoothScrollProvider` (`src/components/smooth-scroll.tsx`) owns the single Lenis instance and the GSAP ticker hookup; features scroll through `useSmoothScroll()`. Why: two Lenis instances fight over the scroll position.
+- Scroll-linked GSAP work goes inside `gsap.matchMedia()` or `gsap.context()` and reverts only what it created; never call `ScrollTrigger.getAll().forEach(kill)`. Why: that destroys other components' triggers.
+- Hero layers are positioned from the CSS variables in `portal-hero.css` (`--bg-*`, `--ring-*`), measured on the 1672x941 background artwork. Why: the four layers stay aligned at every screen size.
+- First-paint animations are CSS keyframes, not JS-set initial states. Why: server-rendered content must not flash or stay hidden if scripts are slow.
