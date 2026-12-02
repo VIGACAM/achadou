@@ -21,6 +21,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string | null
           claimed_by?: string | null
@@ -44,6 +45,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -80,6 +82,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string | null
@@ -147,6 +150,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_url?: string | null
           category_id?: string | null
@@ -232,6 +236,7 @@ export type Database = {
           terms: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -255,6 +260,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -274,7 +280,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_admin_invite: { Args: never; Returns: boolean }
+      claim_admin_invite: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -283,6 +289,7 @@ export type Database = {
         Returns: boolean
       }
       norm: { Args: { _t: string }; Returns: string }
+      revoke_admin_access: { Args: { _email: string }; Returns: boolean }
       search_products: {
         Args: {
           _category?: string

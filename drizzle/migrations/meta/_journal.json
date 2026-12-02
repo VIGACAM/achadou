@@ -15,6 +15,13 @@
       "when": 1796088357517,
       "tag": "0001_product_image_paths",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796220623563,
+      "tag": "0002_admin_access_management",
+      "breakpoints": true
     }
   ]
 }
