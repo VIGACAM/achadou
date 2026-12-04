@@ -11,11 +11,13 @@ const DESCRIPTION =
 export const Route = createFileRoute("/explorar")({
   validateSearch: parseShowcaseSearch,
   loaderDeps: ({ search }) => search,
+  // The first page travels with the page itself, so the browser starts from what the server drew.
   loader: async ({ context, deps }) => {
-    await Promise.all([
+    const [first, facets] = await Promise.all([
       context.queryClient.ensureInfiniteQueryData(catalogQuery(deps)),
       context.queryClient.ensureQueryData(facetsQuery),
     ]);
+    return { first, facets };
   },
   head: () => ({
     meta: [

@@ -1,4 +1,4 @@
-import { keepPreviousData, useInfiniteQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { ArrowUpRight, Play, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -24,9 +24,14 @@ const SUGGESTIONS = ["fone", "celular", "curso", "e-book", "presente"];
 export function Showcase() {
   const search = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const { data: facets } = useSuspenseQuery(facetsQuery);
+  const loaded = routeApi.useLoaderData();
+  const { data: facets } = useQuery({ ...facetsQuery, initialData: loaded.facets });
   const { data, isFetching, isPlaceholderData, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useInfiniteQuery({ ...catalogQuery(search), placeholderData: keepPreviousData });
+    useInfiniteQuery({
+      ...catalogQuery(search),
+      initialData: loaded.first,
+      placeholderData: keepPreviousData,
+    });
 
   const [text, setText] = useState(search.q ?? "");
   const [filtersOpen, setFiltersOpen] = useState(false);
