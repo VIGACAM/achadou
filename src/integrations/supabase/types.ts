@@ -14,6 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_audit_log: {
+        Row: {
+          action: string
+          actor: string | null
+          actor_email: string | null
+          at: string
+          entity: string
+          entity_id: string | null
+          id: number
+          summary: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string | null
+          actor_email?: string | null
+          at?: string
+          entity: string
+          entity_id?: string | null
+          id?: never
+          summary?: string
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          actor_email?: string | null
+          at?: string
+          entity?: string
+          entity_id?: string | null
+          id?: never
+          summary?: string
+        }
+        Relationships: []
+      }
       admin_invites: {
         Row: {
           claimed_at: string | null
@@ -35,6 +69,69 @@ export type Database = {
           email?: string
         }
         Relationships: []
+      }
+      analytics_events: {
+        Row: {
+          at: string
+          detail: string | null
+          device: string
+          id: string
+          marketplace: string | null
+          name: string
+          path: string
+          product_id: string | null
+          query: string | null
+          results: number | null
+          session_id: string | null
+          source: string
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          detail?: string | null
+          device?: string
+          id: string
+          marketplace?: string | null
+          name: string
+          path?: string
+          product_id?: string | null
+          query?: string | null
+          results?: number | null
+          session_id?: string | null
+          source?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          at?: string
+          detail?: string | null
+          device?: string
+          id?: string
+          marketplace?: string | null
+          name?: string
+          path?: string
+          product_id?: string | null
+          query?: string | null
+          results?: number | null
+          session_id?: string | null
+          source?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_events_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       categories: {
         Row: {
@@ -60,6 +157,135 @@ export type Database = {
           name?: string
           slug?: string
           sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      collection_products: {
+        Row: {
+          collection_id: string
+          product_id: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          collection_id: string
+          product_id: string
+          sort_order?: number
+        }
+        Update: {
+          collection_id?: string
+          product_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collection_products_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collection_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collections: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          image_url: string | null
+          mode: string
+          name: string
+          rule_category_id: string | null
+          rule_kind: string | null
+          rule_marketplace_id: string | null
+          rule_price_max: number | null
+          rule_tag: string | null
+          slug: string
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          mode?: string
+          name: string
+          rule_category_id?: string | null
+          rule_kind?: string | null
+          rule_marketplace_id?: string | null
+          rule_price_max?: number | null
+          rule_tag?: string | null
+          slug: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          mode?: string
+          name?: string
+          rule_category_id?: string | null
+          rule_kind?: string | null
+          rule_marketplace_id?: string | null
+          rule_price_max?: number | null
+          rule_tag?: string | null
+          slug?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collections_rule_category_id_fkey"
+            columns: ["rule_category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collections_rule_marketplace_id_fkey"
+            columns: ["rule_marketplace_id"]
+            isOneToOne: false
+            referencedRelation: "marketplaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      discovery_sections: {
+        Row: {
+          enabled: boolean
+          key: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          key: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          key?: string
+          sort_order?: number
+          title?: string
           updated_at?: string
         }
         Relationships: []
@@ -228,6 +454,25 @@ export type Database = {
           },
         ]
       }
+      rate_limits: {
+        Row: {
+          bucket: string
+          hits: number
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          bucket: string
+          hits?: number
+          window_start: string
+        }
+        Update: {
+          bucket?: string
+          hits?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
       search_synonyms: {
         Row: {
           created_at: string
@@ -250,6 +495,28 @@ export type Database = {
           norm_terms?: string[]
           terms?: string[]
           updated_at?: string
+        }
+        Relationships: []
+      }
+      security_events: {
+        Row: {
+          at: string
+          detail: string
+          id: number
+          kind: string
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          detail?: string
+          id?: never
+          kind: string
+        }
+        Update: {
+          at?: string
+          detail?: string
+          id?: never
+          kind?: string
         }
         Relationships: []
       }
@@ -280,7 +547,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      analytics_report: {
+        Args: { _device?: string; _from: string; _source?: string; _to: string }
+        Returns: Json
+      }
       claim_admin_invite: { Args: Record<PropertyKey, never>; Returns: boolean }
+      collection_product_ids: {
+        Args: { _limit?: number; _slug: string }
+        Returns: {
+          id: string
+          pos: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -289,6 +567,24 @@ export type Database = {
         Returns: boolean
       }
       norm: { Args: { _t: string }; Returns: string }
+      popular_product_ids: {
+        Args: { _days?: number; _limit?: number }
+        Returns: {
+          hits: number
+          id: string
+        }[]
+      }
+      rate_limit_hit: {
+        Args: { _bucket: string; _limit: number; _window_seconds: number }
+        Returns: boolean
+      }
+      related_product_ids: {
+        Args: { _limit?: number; _slug: string }
+        Returns: {
+          id: string
+          score: number
+        }[]
+      }
       revoke_admin_access: { Args: { _email: string }; Returns: boolean }
       search_products: {
         Args: {

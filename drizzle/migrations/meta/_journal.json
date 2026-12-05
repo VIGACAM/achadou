@@ -22,6 +22,20 @@
       "when": 1796220623563,
       "tag": "0002_admin_access_management",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796490520220,
+      "tag": "0003_shield_discovery_analytics",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796490563244,
+      "tag": "0004_shield_rate_limit_and_role_check",
+      "breakpoints": true
     }
   ]
 }
