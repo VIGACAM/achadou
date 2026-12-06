@@ -58,9 +58,11 @@ export function useMediaUrl(url: string | null | undefined) {
   const query = useQuery({
     queryKey: ["admin-media", stored],
     enabled: stored !== null,
-    staleTime: 30 * 60_000,
+    // Short-lived on purpose: a link handed out stops working minutes after access is removed.
+    staleTime: 3 * 60_000,
+    gcTime: 4 * 60_000,
     queryFn: async () => {
-      const { data } = await supabase.storage.from(BUCKET).createSignedUrl(stored ?? "", 3600);
+      const { data } = await supabase.storage.from(BUCKET).createSignedUrl(stored ?? "", 300);
       return data?.signedUrl ?? null;
     },
   });

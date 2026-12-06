@@ -1,5 +1,12 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
-import { getCatalogFacets, getDestinationRecords, searchCatalog } from "@/lib/catalog.functions";
+import {
+  getCatalogFacets,
+  getCollectionPage,
+  getDestinationRecords,
+  getDiscovery,
+  getProductPage,
+  searchCatalog,
+} from "@/lib/catalog.functions";
 import { interpretQuery } from "./intent";
 import type { ShowcaseSearch } from "./search-params";
 
@@ -32,3 +39,23 @@ export const destinationsQuery = queryOptions({
   queryFn: () => getDestinationRecords(),
   staleTime: 60_000,
 });
+
+export const discoveryQuery = queryOptions({
+  queryKey: ["catalog-discovery"],
+  queryFn: () => getDiscovery(),
+  staleTime: 60_000,
+});
+
+export const productQuery = (slug: string) =>
+  queryOptions({
+    queryKey: ["catalog-product", slug],
+    queryFn: () => getProductPage({ data: { slug } }),
+    staleTime: 30_000,
+  });
+
+export const collectionQuery = (slug: string) =>
+  queryOptions({
+    queryKey: ["catalog-collection", slug],
+    queryFn: () => getCollectionPage({ data: { slug } }),
+    staleTime: 30_000,
+  });
